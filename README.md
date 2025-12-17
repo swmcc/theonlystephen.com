@@ -11,12 +11,17 @@ Personal CV/portfolio site built with Astro and Tailwind CSS.
 ## Development
 
 ```bash
-npm install
-npm run dev
+make local.install   # Install dependencies
+make local.run       # Start dev server
 ```
 
 ## Build
 
 ```bash
-npm run build
+make local.build     # Build for production
+make local.preview   # Preview production build
 ```
+
+## Available Make Targets
+
+Run `make help` to see all available targets.
