@@ -28,6 +28,18 @@ export interface Community {
   status?: string;
 }
 
+export interface Talk {
+  title: string;
+  event: string;
+  venue?: string;
+  date: string;
+  summary: string;
+  url?: string;
+  link_label?: string;
+  extra_url?: string;
+  extra_label?: string;
+}
+
 export interface Project {
   name: string;
   description: string;
@@ -45,6 +57,7 @@ export interface Profile {
   company: string;
   summary: string;
   skills: string[];
+  talks: Talk[];
   publications: string[];
   experience: Experience[];
   community: Community[];
