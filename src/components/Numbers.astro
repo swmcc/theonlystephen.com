@@ -1,0 +1,58 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  stats: Stat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<section class="numbers border-t border-[var(--color-border)]" aria-label="At a glance">
+  <div class="container">
+    <dl class="grid grid-cols-2 md:grid-cols-4">
+      {stats.map((stat, index) => (
+        <div class="stat" data-animate="fade-in-up" style={`animation-delay: ${index * 0.08}s`}>
+          <dt class="mono text-[var(--color-text-muted)]">{stat.label}</dt>
+          <dd class="stat-value">{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+    padding: 2rem 1rem 2rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .stat {
+      padding: 3rem 1.5rem;
+      border-bottom: none;
+      border-left: 1px solid var(--color-border);
+    }
+
+    .stat:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+  }
+
+  .stat-value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+  }
+</style>

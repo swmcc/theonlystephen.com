@@ -4,24 +4,31 @@ interface Props {
 }
 
 const { name } = Astro.props;
+
+const links = [
+  { href: '#speaking', label: 'Speaking' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#community', label: 'Community' },
+  { href: '#projects', label: 'Projects' },
+];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 glass">
+<header class="site-header fixed top-0 left-0 right-0 z-50">
   <div class="container">
-    <nav class="flex items-center justify-between h-16 md:h-20">
-      <a href="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
-        <img src="https://swm.cc/profile.svg" alt={name} class="w-8 h-8 rounded-full" />
+    <nav class="flex items-center justify-between h-16">
+      <a href="/" class="wordmark" aria-label={`${name}, home`}>
+        {name.split(' ')[0]}<span class="text-[var(--color-accent)]">/</span>McC
       </a>
 
-      <div class="flex items-center gap-4">
-        <nav class="hidden md:flex items-center gap-6">
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#community" class="nav-link">Community</a>
-          <a href="#projects" class="nav-link">Projects</a>
+      <div class="flex items-center gap-6">
+        <nav class="hidden md:flex items-center gap-7">
+          {links.map((link, i) => (
+            <a href={link.href} class="nav-link"><span class="nav-index">0{i + 1}</span>{link.label}</a>
+          ))}
         </nav>
 
-        <button id="theme-toggle" class="p-2 rounded-lg hover:bg-[var(--color-surface)] transition-colors" aria-label="Toggle theme">
+        <button id="theme-toggle" class="p-2 -mr-2 text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors" aria-label="Toggle theme">
           <svg class="w-5 h-5 sun-icon hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
@@ -30,9 +37,9 @@ const { name } = Astro.props;
           </svg>
         </button>
 
-        <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-[var(--color-surface)] transition-colors" aria-label="Toggle menu">
+        <button id="mobile-menu-toggle" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
           </svg>
         </button>
       </div>
@@ -41,21 +48,35 @@ const { name } = Astro.props;
 
   <!-- Mobile menu -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--color-border)]">
-    <div class="container py-4 flex flex-col gap-3">
-      <a href="#experience" class="nav-link py-2">Experience</a>
-      <a href="#skills" class="nav-link py-2">Skills</a>
-      <a href="#community" class="nav-link py-2">Community</a>
-      <a href="#projects" class="nav-link py-2">Projects</a>
+    <div class="container py-4 flex flex-col gap-1">
+      {links.map((link, i) => (
+        <a href={link.href} class="nav-link py-2"><span class="nav-index">0{i + 1}</span>{link.label}</a>
+      ))}
     </div>
   </div>
 </header>
 
 <style>
+  .wordmark {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
   .nav-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--color-text-muted);
-    font-weight: 500;
-    font-size: 0.95rem;
     transition: color 0.2s ease;
+  }
+
+  .nav-index {
+    color: var(--color-accent);
+    margin-right: 0.4rem;
   }
 
   .nav-link:hover {

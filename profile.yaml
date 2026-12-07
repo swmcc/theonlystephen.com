@@ -1,5 +1,5 @@
 name: Stephen McCullough
-tagline: Principal Engineer • Cloud Architect • Agentic Systems
+tagline: AI Principal Engineer • Sovereign AI • Agentic Systems
 location: Belfast Metropolitan Area, Northern Ireland
 email: me@swm.cc
 personal_website: https://swm.cc
@@ -7,10 +7,10 @@ linkedin: https://www.linkedin.com/in/theonlystephen
 company: https://skillfulgorilla.com
 
 summary: >
-  Seasoned software architect and engineering leader with deep expertise across
-  Ruby (Rails, Sinatra) and Python (Django, Flask, FastAPI). Co-organiser of Belfast
-  Ruby, PyBelfast and Belfast Elixir. AWS and PMI-certified, combining hands-on
-  engineering with strategic delivery.
+  AI principal engineer at Whitespace, building sovereign AI with the governance done
+  properly. Founder of SkillfulGorilla. Twenty-odd years shipping Ruby, Python and
+  Elixir, and these days mostly thinking about how teams actually work alongside
+  coding agents.
 
 skills:
   - Start-up Ventures
@@ -23,6 +23,37 @@ skills:
   - DevOps
   - Distributed Systems
 
+talks:
+  - title: Getting Shit Done in Two Worlds
+    event: NIDC 2026
+    venue: ICC Belfast
+    date: November 2026
+    summary: >
+      Coding agents in two worlds at once: a governed team of ten building sovereign AI, and a
+      one-person consultancy running on a laptop. Faster turned out to be the least interesting part.
+    url: https://swm.cc/talks/nidc-2026/
+    link_label: Slides
+    extra_url: https://swm.cc/writing/nidc-takeaway-recipes
+    extra_label: Six controls write-up
+
+  - title: Integrate with Stripe via MCP
+    event: Stripe Belfast launch
+    venue: Belfast
+    date: November 2026
+    summary: >
+      An agent bills a customer live through Stripe's hosted MCP server, then everything underneath
+      it, from the first 401 through OAuth discovery to a working tools/call.
+    url: https://swm.cc/notes/stripe-mcp-from-401-to-tools-call
+    link_label: Notes
+
+  - title: The Wire, as a Graph
+    event: Whitespace internal
+    date: May 2026
+    summary: >
+      Graph databases explained by mapping every character and connection in The Wire.
+    url: https://experiments.swm.cc/the-wire-graph/
+    link_label: Explore it
+
 publications:
   - Giants are made by standing...
   - TMUX - Lightning Talk
@@ -30,28 +61,41 @@ publications:
   - Life Outside Rails
 
 experience:
-  - company: $NEW_COMPANY
-    role: Principal Software Engineer / Architect
+  - company: Whitespace
+    role: AI Principal Engineer / Architect
     location: Hybrid/Belfast
     start: December 2024
     end: Present
     description: >
-      Leading architectural transformation toward agentic workflows, decomposing monolithic features into
-      independent microservices. Designing flexible orchestration patterns and introducing abstractions
-      that future-proof systems for interchangeable AI-driven backends.
+      AI principal engineer on a team of ten building sovereign AI platforms, where data never leaves
+      the building and every decision has a human in the loop. Own the architecture for agentic
+      workflows and LLM orchestration, decomposing monolithic features into model-agnostic services
+      that switch between frontier and self-hosted models. Lead AI governance by design: guardrails,
+      audit trails and sign-off flows built into the platform rather than added at the end.
+    achievements:
+      - Architected the move to agentic, multi-agent workflows with MCP tool integration
+      - Designed model-agnostic orchestration so AI backends stay interchangeable, from frontier APIs to on-prem LLMs
+      - Built guardrails and human-in-the-loop controls for governed, auditable AI in production
+      - Brought coding agents into a governed engineering team, from experiment to everyday practice
+      - "Voted The Force Multiplier and The Morale Officer at the 2026 team awards"
     technologies:
+      - Agentic AI
+      - LLM Orchestration
+      - MCP
+      - FastMCP
+      - Sovereign AI
+      - Self-hosted LLMs
+      - Ollama
       - Python
       - FastAPI
-      - FastMCP
       - SvelteKit
       - TypeScript
-      - Ollama
+      - Graph Databases
       - GCP
       - Kubernetes
       - Helm
       - Docker
       - GitLab CI/CD
-      - Bash
 
   - company: EXL
     role: Cloud Architect / Principal Developer
@@ -120,7 +164,7 @@ experience:
       - Postgres
 
   - company: Futrli
-    role: Site Lead
+    role: Director of Engineering
     location: Belfast, United Kingdom
     start: December 2018
     end: September 2019

@@ -2,14 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Numbers from '../components/Numbers.astro';
+import Speaking from '../components/Speaking.astro';
 import Timeline from '../components/Timeline.astro';
 import Skills from '../components/Skills.astro';
 import Community from '../components/Community.astro';
 import Projects from '../components/Projects.astro';
 import Footer from '../components/Footer.astro';
-import { loadProfile } from '../utils/profile';
+import { loadProfile, parseDate } from '../utils/profile';
 
 const profile = loadProfile();
+
+const firstStart = Math.min(...profile.experience.map(exp => parseDate(exp.start).getFullYear()));
+const stats = [
+  { value: String(new Date().getFullYear() - firstStart), label: 'years writing software' },
+  { value: String(profile.experience.length), label: 'roles, start-ups to scale-ups' },
+  { value: String(profile.community.length), label: 'Belfast meetups organised' },
+  { value: '1', label: 'consultancy founded' },
+];
 ---
 
 <BaseLayout title={`${profile.name} | ${profile.tagline}`} description={profile.summary}>
@@ -23,11 +33,17 @@ const profile = loadProfile();
       summary={profile.summary}
       email={profile.email}
       linkedin={profile.linkedin}
+      website={profile.personal_website}
+      latestTalk={profile.talks[0]}
     />
+
+    <Numbers stats={stats} />
+
+    <Speaking talks={profile.talks} publications={profile.publications} />
 
     <Timeline experiences={profile.experience} />
 
-    <Skills skills={profile.skills} publications={profile.publications} />
+    <Skills />
 
     <Community community={profile.community} />
 
