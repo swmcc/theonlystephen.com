@@ -40,6 +40,11 @@ export interface Talk {
   extra_label?: string;
 }
 
+export interface Highlight {
+  value: string;
+  label: string;
+}
+
 export interface Project {
   name: string;
   description: string;
@@ -56,6 +61,7 @@ export interface Profile {
   linkedin: string;
   company: string;
   summary: string;
+  highlights: Highlight[];
   skills: string[];
   talks: Talk[];
   publications: string[];

@@ -7,10 +7,19 @@ linkedin: https://www.linkedin.com/in/theonlystephen
 company: https://skillfulgorilla.com
 
 summary: >
-  AI principal engineer at Whitespace, building sovereign AI with the governance done
-  properly. Founder of SkillfulGorilla. Twenty-odd years shipping Ruby, Python and
-  Elixir, and these days mostly thinking about how teams actually work alongside
-  coding agents.
+  AI principal engineer at Whitespace, spearheading the shift to agentic workflows on
+  sovereign AI. I turn slow, risky delivery into fast, governed shipping; at EXL that
+  meant cutting deploys from three hours to minutes. Founder of SkillfulGorilla.
+
+highlights:
+  - value: 3h → min
+    label: Deploy times cut from three hours to minutes at EXL
+  - value: Agentic
+    label: Spearheading Whitespace's move to agentic AI workflows
+  - value: POC → Prod
+    label: Products taken from proof of concept to production as chief architect
+  - value: 0 → 1
+    label: Built Futrli's Belfast engineering team from the first hire
 
 skills:
   - Start-up Ventures
@@ -67,13 +76,13 @@ experience:
     start: December 2024
     end: Present
     description: >
-      AI principal engineer on a team of ten building sovereign AI platforms, where data never leaves
-      the building and every decision has a human in the loop. Own the architecture for agentic
-      workflows and LLM orchestration, decomposing monolithic features into model-agnostic services
+      Spearheading Whitespace's shift to agentic AI as principal engineer on a team of ten building
+      sovereign AI platforms, where data never leaves the building and every decision has a human in
+      the loop. Own the architecture for agentic workflows and LLM orchestration, decomposing monolithic features into model-agnostic services
       that switch between frontier and self-hosted models. Lead AI governance by design: guardrails,
       audit trails and sign-off flows built into the platform rather than added at the end.
     achievements:
-      - Architected the move to agentic, multi-agent workflows with MCP tool integration
+      - Spearheaded the move to agentic, multi-agent workflows with MCP tool integration
       - Designed model-agnostic orchestration so AI backends stay interchangeable, from frontier APIs to on-prem LLMs
       - Built guardrails and human-in-the-loop controls for governed, auditable AI in production
       - Brought coding agents into a governed engineering team, from experiment to everyday practice
@@ -105,10 +114,12 @@ experience:
     description: >
       Hands-on cloud architect contributing to legacy system modernisation using serverless technologies.
       Chief architect across multiple products, guiding projects from POC to MVP to production.
-      Implemented organisation-wide CI/CD strategies and contributed as a frequent internal technical speaker.
+      Rebuilt CI/CD across the organisation, cutting deploy times from three hours to minutes, and
+      contributed as a frequent internal technical speaker.
     achievements:
+      - Cut deploy times from three hours to minutes with organisation-wide CI/CD
+      - Took multiple products from proof of concept to MVP to production
       - Elevated legacy projects to current industry standards
-      - Implemented seamless CI/CD pipelines
       - Oversaw multi-product SDLC and architecture governance
     technologies:
       - Python

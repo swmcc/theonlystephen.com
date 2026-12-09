@@ -13,13 +13,10 @@ import { loadProfile, parseDate } from '../utils/profile';
 
 const profile = loadProfile();
 
-const firstStart = Math.min(...profile.experience.map(exp => parseDate(exp.start).getFullYear()));
-const stats = [
-  { value: String(new Date().getFullYear() - firstStart), label: 'years writing software' },
-  { value: String(profile.experience.length), label: 'roles, start-ups to scale-ups' },
-  { value: String(profile.community.length), label: 'Belfast meetups organised' },
-  { value: '1', label: 'consultancy founded' },
-];
+// Only show roles from the last ten years
+const cutoff = new Date();
+cutoff.setFullYear(cutoff.getFullYear() - 10);
+const recentExperience = profile.experience.filter(exp => parseDate(exp.end) >= cutoff);
 ---
 
 <BaseLayout title={`${profile.name} | ${profile.tagline}`} description={profile.summary}>
@@ -37,11 +34,11 @@ const stats = [
       latestTalk={profile.talks[0]}
     />
 
-    <Numbers stats={stats} />
+    <Numbers stats={profile.highlights} />
 
     <Speaking talks={profile.talks} publications={profile.publications} />
 
-    <Timeline experiences={profile.experience} />
+    <Timeline experiences={recentExperience} />
 
     <Skills />
 
