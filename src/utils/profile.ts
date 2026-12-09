@@ -43,6 +43,7 @@ export interface Talk {
 export interface Highlight {
   value: string;
   label: string;
+  company?: string;
 }
 
 export interface Project {

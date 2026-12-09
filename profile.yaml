@@ -9,17 +9,21 @@ company: https://skillfulgorilla.com
 summary: >
   AI principal engineer at Whitespace, spearheading the shift to agentic workflows on
   sovereign AI. I turn slow, risky delivery into fast, governed shipping; at EXL that
-  meant cutting deploys from three hours to minutes. Founder of SkillfulGorilla.
+  meant deploys going from ~3 hours to ~9 minutes, 20× faster. Founder of SkillfulGorilla.
 
 highlights:
-  - value: 3h → min
-    label: Deploy times cut from three hours to minutes at EXL
+  - value: 20× faster
+    label: Deploys cut from ~3 hours to ~9 minutes
+    company: EXL
   - value: Agentic
-    label: Spearheading Whitespace's move to agentic AI workflows
+    label: Spearheading the move to agentic AI workflows
+    company: Whitespace
   - value: POC → Prod
     label: Products taken from proof of concept to production as chief architect
+    company: EXL
   - value: 0 → 1
-    label: Built Futrli's Belfast engineering team from the first hire
+    label: Built the Belfast engineering team from the first hire
+    company: Futrli
 
 skills:
   - Start-up Ventures
@@ -114,10 +118,10 @@ experience:
     description: >
       Hands-on cloud architect contributing to legacy system modernisation using serverless technologies.
       Chief architect across multiple products, guiding projects from POC to MVP to production.
-      Rebuilt CI/CD across the organisation, cutting deploy times from three hours to minutes, and
+      Rebuilt CI/CD across the organisation, making deploys 20× faster (from ~3 hours to ~9 minutes), and
       contributed as a frequent internal technical speaker.
     achievements:
-      - Cut deploy times from three hours to minutes with organisation-wide CI/CD
+      - Made deploys 20× faster, from ~3 hours to ~9 minutes, with organisation-wide CI/CD
       - Took multiple products from proof of concept to MVP to production
       - Elevated legacy projects to current industry standards
       - Oversaw multi-product SDLC and architecture governance
