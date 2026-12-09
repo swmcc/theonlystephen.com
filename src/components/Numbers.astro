@@ -2,6 +2,7 @@
 interface Stat {
   value: string;
   label: string;
+  company?: string;
 }
 
 interface Props {
@@ -11,12 +12,15 @@ interface Props {
 const { stats } = Astro.props;
 ---
 
-<section class="numbers border-t border-[var(--color-border)]" aria-label="At a glance">
+<section class="numbers border-t border-[var(--color-border)]" aria-label="Highlights">
   <div class="container">
-    <dl class="grid grid-cols-2 md:grid-cols-4">
+    <dl class="grid grid-cols-2 lg:grid-cols-4">
       {stats.map((stat, index) => (
         <div class="stat" data-animate="fade-in-up" style={`animation-delay: ${index * 0.08}s`}>
-          <dt class="mono text-[var(--color-text-muted)]">{stat.label}</dt>
+          <dt class="mono text-[var(--color-text-muted)]">
+            {stat.company && <span class="block text-[var(--color-text)] mb-1">{stat.company}</span>}
+            {stat.label}
+          </dt>
           <dd class="stat-value">{stat.value}</dd>
         </div>
       ))}
@@ -27,13 +31,13 @@ const { stats } = Astro.props;
 <style>
   .stat {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: 0.5rem;
     padding: 2rem 1rem 2rem 0;
     border-bottom: 1px solid var(--color-border);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .stat {
       padding: 3rem 1.5rem;
       border-bottom: none;
@@ -47,9 +51,11 @@ const { stats } = Astro.props;
   }
 
   .stat-value {
+    order: -1;
     margin: 0;
     font-family: var(--font-heading);
-    font-size: clamp(2.75rem, 7vw, 5rem);
+    font-size: clamp(1.65rem, 3.3vw, 3rem);
+    white-space: nowrap;
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.05em;

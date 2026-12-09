@@ -1,6 +1,5 @@
 ---
 import type { Experience } from '../utils/profile';
-import { formatDateRange } from '../utils/profile';
 import TimelineItem from './TimelineItem.astro';
 
 interface Props {
@@ -8,10 +7,6 @@ interface Props {
 }
 
 const { experiences } = Astro.props;
-
-// Roles with a write-up get the full treatment; the early years collapse into a compact list
-const featured = experiences.filter(exp => exp.description);
-const earlier = experiences.filter(exp => !exp.description);
 
 const searchData = (exp: Experience) => ({
   'data-company': exp.company.toLowerCase(),
@@ -58,32 +53,13 @@ const searchData = (exp: Experience) => ({
     <div id="timeline-container">
       <div class="ledger">
         <div class="ledger-line" aria-hidden="true"><span class="ledger-fill"></span></div>
-        {featured.map(exp => (
+        {experiences.map(exp => (
           <div class="timeline-item-wrapper" {...searchData(exp)}>
             <TimelineItem experience={exp} />
           </div>
         ))}
       </div>
 
-      {earlier.length > 0 && (
-        <div class="mt-16" id="earlier-roles">
-          <p class="mono text-[var(--color-text-subtle)] mb-4">Earlier / where it started</p>
-          <ul class="border-t border-[var(--color-border)]">
-            {earlier.map(exp => (
-              <li
-                class="timeline-item-wrapper earlier-row grid grid-cols-12 gap-4 py-4 border-b border-[var(--color-border)]"
-                {...searchData(exp)}
-              >
-                <span class="col-span-12 md:col-span-3 mono text-[var(--color-text-subtle)]">
-                  {formatDateRange(exp.start, exp.end)}
-                </span>
-                <span class="col-span-12 md:col-span-5 font-heading text-xl font-bold">{exp.company}</span>
-                <span class="col-span-12 md:col-span-4 text-[var(--color-text-muted)] md:text-right">{exp.role}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   </div>
 </section>
@@ -167,13 +143,6 @@ const searchData = (exp: Experience) => ({
     animation: fadeInUp 0.3s ease forwards;
   }
 
-  .earlier-row {
-    transition: background 0.2s ease;
-  }
-
-  .earlier-row:hover {
-    color: var(--color-accent);
-  }
 </style>
 
 <script>
@@ -182,14 +151,12 @@ const searchData = (exp: Experience) => ({
   const resultsCount = document.getElementById('results-count');
   const noResults = document.getElementById('no-results');
   const timelineContainer = document.getElementById('timeline-container');
-  const earlierRoles = document.getElementById('earlier-roles');
   const resetFromEmptyBtn = document.getElementById('reset-from-empty');
 
   let searchQuery = '';
 
   function filterTimeline() {
     let visibleCount = 0;
-    let visibleEarlier = 0;
 
     items.forEach(el => {
       const { company = '', role = '', description = '', location = '', technologies = '' } = el.dataset;
@@ -208,7 +175,6 @@ const searchData = (exp: Experience) => ({
           setTimeout(() => el.classList.remove('fade-in'), 300);
         }
         visibleCount++;
-        if (el.classList.contains('earlier-row')) visibleEarlier++;
       } else {
         el.classList.add('hidden');
       }
@@ -220,7 +186,6 @@ const searchData = (exp: Experience) => ({
         : `Showing all ${items.length} positions`;
     }
 
-    earlierRoles?.classList.toggle('hidden', visibleEarlier === 0);
     noResults?.classList.toggle('hidden', visibleCount !== 0);
     timelineContainer?.classList.toggle('hidden', visibleCount === 0);
   }
